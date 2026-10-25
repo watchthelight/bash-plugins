@@ -27,6 +27,12 @@ async function tick() {
             for (const c of connections("default")) setDelay(c, Math.max(0, -offsetMs));
         } else if (mode === "local") {
             resetAll();
+            // Without a cable picked, getUserMedia would open the default mic and play you back to yourself.
+            if (!cableDeviceId) {
+                monitor.stop();
+                state.lastError = "Pick the virtual cable below first";
+                return;
+            }
             await monitor.start(cableDeviceId, outputDeviceId, Math.max(0, offsetMs));
         } else {
             resetAll();
