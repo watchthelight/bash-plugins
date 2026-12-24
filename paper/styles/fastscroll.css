@@ -1,0 +1,6 @@
+/* Paper, experimental: messages scrolled out of view are skipped by layout and paint.
+   The browser keeps the last measured height, so the list should not jump; if it does, turn this off */
+[class*="messageListItem_"] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 44px;
+}

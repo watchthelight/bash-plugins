@@ -1,0 +1,5 @@
+/* Paper: member list hidden. Switch it back on in Paper's settings */
+[class*="membersWrap_"],
+[class*="membersList"] {
+    display: none !important;
+}

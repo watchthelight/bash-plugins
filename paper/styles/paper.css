@@ -1,0 +1,295 @@
+/* Paper: black on white, nothing extra to draw.
+   Discord's class names end in a hash that changes between builds, so everything below matches
+   on the stable prefix: [class*="name_"] for a class that only appears as one word, and
+   [class^="name_"], [class*=" name_"] where a longer class starts the same way. */
+
+/* ---------- colour ---------- */
+
+:root,
+.theme-dark,
+.theme-darker,
+.theme-light,
+.theme-midnight,
+.visual-refresh {
+    --paper: #fff;
+    --ink: #000;
+    --grey: #666;
+    --hover: #f2f2f2;
+    --selected: #e5e5e5;
+
+    --background-base-lowest: var(--paper);
+    --background-base-lower: var(--paper);
+    --background-base-low: var(--paper);
+    --background-surface-high: var(--paper);
+    --background-surface-higher: var(--paper);
+    --background-surface-highest: var(--paper);
+    --background-secondary-alt: var(--paper);
+    --background-accent: var(--ink);
+    --background-code: var(--paper);
+    --background-gradient-lowest: var(--paper);
+    --background-mod-subtle: var(--hover);
+    --background-mod-normal: var(--hover);
+    --background-mod-strong: var(--selected);
+    --background-modifier-hover: var(--hover);
+    --background-modifier-active: var(--selected);
+    --background-modifier-selected: var(--selected);
+    --background-modifier-accent: var(--ink);
+    --background-message-hover: var(--hover);
+    --background-mentioned: var(--paper);
+    --background-mentioned-hover: var(--hover);
+    --background-scrim: rgb(255 255 255 / 0.85);
+    --background-scrim-lightbox: rgb(255 255 255 / 0.95);
+    --bg-surface-raised: var(--paper);
+    --bg-overlay-1: var(--paper);
+    --bg-overlay-2: var(--paper);
+    --bg-overlay-3: var(--paper);
+    --bg-overlay-4: var(--paper);
+    --bg-overlay-5: var(--paper);
+    --bg-overlay-6: var(--paper);
+    --chat-background: var(--paper);
+    --chat-background-default: var(--paper);
+    --chat-border: var(--ink);
+    --channeltextarea-background: var(--paper);
+    --channel-background-default: var(--paper);
+    --modal-background: var(--paper);
+    --modal-footer-background: var(--paper);
+    --card-background-default: var(--paper);
+    --card-secondary-bg: var(--paper);
+    --card-border-default: var(--ink);
+    --input-background-default: var(--paper);
+    --input-border-default: var(--ink);
+    --input-text-default: var(--ink);
+    --input-placeholder-text-default: var(--grey);
+    --input-icon-default: var(--ink);
+    --border-normal: var(--ink);
+    --border-subtle: var(--ink);
+    --border-strong: var(--ink);
+    --border-faint: var(--selected);
+    --border-focus: var(--ink);
+
+    --text-default: var(--ink);
+    --text-normal: var(--ink);
+    --text-strong: var(--ink);
+    --text-muted: var(--grey);
+    --text-subtle: var(--grey);
+    --text-link: var(--ink);
+    --text-code: var(--ink);
+    --text-invert: var(--paper);
+    --header-primary: var(--ink);
+    --header-secondary: var(--grey);
+    --channels-default: var(--grey);
+    --channel-icon: var(--grey);
+    --channel-text-area-placeholder: var(--grey);
+    --interactive-normal: var(--ink);
+    --interactive-hover: var(--ink);
+    --interactive-active: var(--ink);
+    --interactive-muted: var(--grey);
+    --interactive-text-default: var(--ink);
+    --interactive-icon-default: var(--ink);
+    --interactive-text-hover: var(--ink);
+    --interactive-text-active: var(--ink);
+    --icon-default: var(--ink);
+    --icon-muted: var(--grey);
+    --icon-strong: var(--ink);
+
+    --brand-500: var(--ink);
+    --brand-560: var(--ink);
+    --brand-600: var(--ink);
+    --control-brand-foreground: var(--ink);
+    --control-brand-foreground-new: var(--ink);
+    --button-filled-brand-background: var(--ink);
+    --button-filled-brand-background-hover: var(--ink);
+    --button-filled-brand-text: var(--paper);
+    --mention-foreground: var(--ink);
+    --mention-background: transparent;
+    --info-warning-foreground: var(--ink);
+    --scrollbar-thin-thumb: var(--ink);
+    --scrollbar-thin-track: transparent;
+    --scrollbar-auto-thumb: var(--ink);
+    --scrollbar-auto-track: transparent;
+
+    --font-primary: "Segoe UI", system-ui, sans-serif;
+    --font-display: "Segoe UI", system-ui, sans-serif;
+    --font-headline: "Segoe UI", system-ui, sans-serif;
+    --font-code: Consolas, monospace;
+
+    color-scheme: light;
+}
+
+/* the theme above covers what Discord builds from tokens; these are painted directly */
+html, body, #app-mount { background: var(--paper) !important; color: var(--ink); }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ---------- nothing extra for the GPU ---------- */
+
+*, *::before, *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    border-radius: 0 !important;
+}
+
+/* filter stays on media, where it is part of what the image is; everywhere else it goes */
+*:not(img, video, canvas, svg, svg *) { filter: none !important; }
+
+/* decorative backgrounds: gradients, banners, patterns */
+[class*="banner_"], [class*="bannerImage"], [class*="gradient"], [class*="custom-theme-background"],
+html.custom-theme-background, .custom-theme-background #app-mount {
+    background-image: none !important;
+}
+
+/* thin black scrollbars, no track */
+::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink) !important; border: 0 !important; min-height: 24px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent !important; border: 0 !important; }
+
+/* ---------- text ---------- */
+
+a, [class*="anchor_"] { color: var(--ink) !important; text-decoration: underline !important; }
+
+[class*="mentioned_"] {
+    background: transparent !important;
+    border-left: 2px solid var(--ink) !important;
+}
+[class*="mentioned_"]::before { display: none !important; }
+.mention, [class*="mention_"]:not([class*="mentions"]) {
+    background: transparent !important;
+    color: var(--ink) !important;
+    font-weight: 700;
+}
+
+code, pre, [class*="codeContainer"], [class*="markup_"] pre {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--ink) !important;
+}
+
+[class*="embedFull"], [class*="embed_"] {
+    background: var(--paper) !important;
+    border: 1px solid var(--ink) !important;
+    border-left: 3px solid var(--ink) !important;
+}
+
+/* names keep their weight, lose their role colour */
+[class*="username_"], [class*="name__"], [class*="headerText_"] { color: var(--ink) !important; }
+
+/* ---------- 1px rules instead of panels ---------- */
+
+[class*="sidebar_"], [class*="guilds_"] { border-right: 1px solid var(--ink) !important; }
+[class*="panels_"] { border-top: 1px solid var(--ink) !important; background: var(--paper) !important; }
+[class*="title_"][class*="themed_"], section[class*="title_"] { border-bottom: 1px solid var(--ink) !important; }
+[class*="channelTextArea_"], [class*="scrollableContainer_"] {
+    background: var(--paper) !important;
+    border: 1px solid var(--ink) !important;
+}
+
+[class*="layer_"] [class*="menu_"], [class*="popout"], [class*="tooltip_"], [role="dialog"] {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--ink) !important;
+}
+[class*="tooltipPointer"] { display: none !important; }
+
+/* ---------- brutal: hidden ---------- */
+
+/* avatars in chat, replies and decorations */
+[class*="messageListItem_"] [class*="avatar_"],
+[class^="avatar_"][class*="clickable"],
+[class*="replyAvatar_"],
+[class*="avatarDecoration"],
+[class*="nameplated_"]::after,
+[class*="nameplate"] > img,
+[class*="profileEffects"],
+[class*="clanTag"],
+[class*="chipletContainer"],
+[class*="roleIcon"],
+[class*="badgesContainer"],
+[class*="botTag"]:not([class*="botTagOP"]) {
+    display: none !important;
+}
+
+/* activity, status and presence extras */
+[class*="activityStatusText"],
+[class*="activity_"]:not([class*="activityPanel"]),
+[class*="richPresence"],
+[class*="nowPlaying"],
+[class*="activeNow"],
+[class*="activityPanel"],
+[class*="userPanelOuter"] [class*="banner"] {
+    display: none !important;
+}
+
+/* upsells, shop, quests, discovery, boosting */
+[class*="premiumIcon"],
+[class*="boostedGuildIconGem"],
+[class*="guildBoost"],
+[class*="boostCountText"],
+[class*="discoveryIcon"],
+[class*="upsell"],
+[class*="tutorialContainer"],
+a[href="/store"],
+a[href="/shop"],
+a[href^="/quest"],
+a[href="/discovery"],
+[data-list-item-id*="___nitro"],
+[data-list-item-id*="___shop"],
+[data-list-item-id*="___quests"],
+[data-list-item-id*="guild-discover"] {
+    display: none !important;
+}
+
+/* header icons: inbox and help */
+[class*="toolbar_"] a[href*="support.discord.com"],
+[class*="toolbar_"] [aria-label="Inbox"],
+[class*="toolbar_"] [aria-label="Help"],
+[class*="trailing_"] [aria-label="Inbox"],
+[class*="trailing_"] [aria-label="Help"] {
+    display: none !important;
+}
+
+/* chat bar: gift, stickers, app launcher. Emoji and GIF stay */
+[class*="channelTextArea_"] [aria-label*="gift" i],
+[class*="channelTextArea_"] [class*="stickerButton"],
+[class*="channelTextArea_"] [aria-label*="sticker" i],
+[class*="channelAppLauncher"],
+[class*="hiddenAppLauncherAnchor"],
+[class*="appLauncher"] {
+    display: none !important;
+}
+
+/* unread pills and "new" badges stay as plain black text */
+[class*="iconBadge"], [class*="numberBadge"], [class*="textBadge"], [class*="unreadMentionsBar"] {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+}
+
+/* ---------- server list: names instead of icons ---------- */
+
+[class*="guilds_"] [class*="blobContainer_"] img,
+[class*="guilds_"] [class*="folderPreviewGuildIcon"],
+[class*="guilds_"] foreignObject img {
+    display: none !important;
+}
+[class*="guilds_"] [data-list-item-id^="guildsnav___"] {
+    position: relative;
+    background: var(--paper) !important;
+    border: 1px solid var(--ink) !important;
+    overflow: hidden;
+}
+[class*="guilds_"] [data-list-item-id^="guildsnav___"]:not([data-list-item-id="guildsnav___home"])::after {
+    content: attr(aria-label);
+    position: absolute;
+    inset: 2px;
+    color: var(--ink);
+    font: 600 9px/1.1 "Segoe UI", system-ui, sans-serif;
+    text-align: center;
+    word-break: break-word;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* the acronym Discord shows for servers without an icon is already text; keep only one label */
+[class*="guilds_"] [class*="acronym_"] { display: none !important; }
+[class*="guilds_"] svg mask, [class*="guilds_"] [class*="lowerBadge"] { display: none !important; }
